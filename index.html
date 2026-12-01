@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komal Badgujar | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home">Komal Badgujar</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/komall2021">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Rutgers University · M.S. Data Science</p>
+        <h1>Komal Badgujar</h1>
+        <p class="hero-role">Data Science &amp; Applied Machine Learning</p>
+        <p class="hero-description">
+          I build data pipelines and test how well models hold up when the data changes.
+        </p>
+        <a class="button" href="#projects">View projects</a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+  <h2>Selected projects</h2>
+
+  <div class="project-grid">
+    <article class="project-card">
+      <p class="eyebrow">Natural language processing</p>
+      <h3>Code-mixed machine translation</h3>
+      <p>My team fine-tuned SeamlessM4T with LoRA to translate Hinglish and Spanglish into English.</p>
+      <p class="project-result">24.09 Hinglish BLEU · 70.78 Spanglish BLEU</p>
+      <details>
+        <summary>How we evaluated it</summary>
+        <p>We compared multilingual translation models and a character-based baseline on held-out examples from CodeMixBench using BLEU, chrF, and exact match.</p>
+      </details>
+    </article>
+
+    <article class="project-card">
+      <p class="eyebrow">Statistical learning</p>
+      <h3>Conformal prediction under distribution shift</h3>
+      <p>My team tested how reliably a classifier’s prediction sets covered the true label on images from a held-out hospital.</p>
+      <p class="project-result">90.8% pooled coverage · 99.9% cluster-based coverage</p>
+      <details>
+        <summary>What changed with calibration</summary>
+        <p>We used ResNet-18 embeddings from Camelyon17-WILDS to group similar images. Calibrating by cluster increased coverage, with the average prediction set growing from 0.908 to 1.293 labels.</p>
+      </details>
+    </article>
+
+    <article class="project-card">
+      <p class="eyebrow">Quantitative finance</p>
+      <h3>Gold trading strategy backtest</h3>
+      <p>My team compared K-nearest neighbors, random forest, and an ensemble on historical gold prices, with simulated trading costs.</p>
+      <p class="project-result">≈2.0 ensemble Sharpe · ≈4% backtested return</p>
+      <details>
+        <summary>How the strategy traded</summary>
+        <p>The ensemble traded when both classifiers agreed. Buy-and-hold returned about 112% over the same backtest, so the strategy’s risk-adjusted performance and total return tell different stories.</p>
+      </details>
+    </article>
+  </div>
+</section>
+<section class="experience" id="experience">
+  <h2>Experience</h2>
+
+  <article class="experience-entry">
+    <p class="eyebrow">Aspire High Youth Development Inc.</p>
+    <h3>Data Analyst Intern</h3>
+    <p>
+      Created English and Spanish forms and a parent survey for a youth
+      tutoring program. Helped organize tutoring schedules.
+    </p>
+  </article>
+
+  <article class="experience-entry">
+    <p class="eyebrow">HyTech HR Solutions LLP</p>
+    <h3>Software Analyst</h3>
+    <p>
+      Used Python, SQL, and PostgreSQL to work on data pipelines
+      and reporting workflows.
+    </p>
+  </article>
+</section>
+<section class="about" id="about">
+  <h2>About me</h2>
+  <p>
+    My background is in data science at Rutgers University–New Brunswick,
+    with experience in Python, SQL, and PostgreSQL. I’m especially interested
+    in how we evaluate models when the data they encounter changes.
+  </p>
+  <p>Outside of data science, I’ve competed in football at the national level five times and served as team captain.</p>
+
+  <h3>Let’s connect</h3>
+  <a class="button" href="https://github.com/komall2021">GitHub</a>
+</section>
+  </main>
+</body>
+</html>
