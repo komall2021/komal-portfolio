@@ -213,3 +213,124 @@ h1 {
 .about h3 {
   margin: 1.75rem 0 0.75rem;
 }
+.contact {
+  padding: 5rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: radial-gradient(ellipse at top, #10271d, transparent 70%);
+  text-align: center;
+}
+
+.contact h2 {
+  margin: 0.5rem 0;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.1;
+}
+
+.contact-intro {
+  max-width: 34rem;
+  margin: 1rem auto 1.5rem;
+  color: var(--muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 65rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.contact-info {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.contact-method,
+.contact-form {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #111613;
+}
+
+.contact-method {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-method-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #10271d;
+  color: var(--accent);
+}
+
+.contact-icon svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.contact-method:hover,
+.contact-method:hover .contact-icon,
+.contact-method:focus-visible .contact-icon {
+  border-color: var(--accent);
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.contact-form h3 {
+  margin: 0 0 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.contact-form button {
+  justify-self: end;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
