@@ -1119,3 +1119,11 @@ main > section:focus-within > h2 {
     translate: none;
   }
 }
+.hero-description {
+  font-family: "Lora", serif;
+  font-style: italic;
+}
+
+.about-note p:not(.note-type) {
+  font-family: "Lora", serif;
+}
