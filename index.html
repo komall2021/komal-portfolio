@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Komal Badgujar | Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=role-typing">
 </head>
 <body>
   <!-- Decorative progress rail. CSS draws it and JavaScript fills it. -->
@@ -36,12 +36,10 @@
           <img src="assets/badgujar.webp" alt="Badgujar">
         </h1>
         <!-- Professional titles. Edit each list item to change a badge. -->
-        <ul class="hero-roles" role="list" aria-label="Professional titles">
-          <li>Data Scientist</li>
-          <li>AI/ML Engineer</li>
-          <li>Software Engineer</li>
-          <li>Full Stack Developer</li>
-        </ul>
+        <p class="hero-roles">
+          <span class="role-text" aria-hidden="true">Data Scientist</span>
+          <span class="role-accessible">Data Scientist, AI/ML Engineer, Software Engineer, Full Stack Developer</span>
+        </p>
         <p class="hero-description">
           I build data pipelines and test how well models hold up when the data changes.
         </p>
@@ -366,5 +364,44 @@
   </main>
   <!-- 10 · Load the scroll indicator script after the page markup is parsed. -->
   <script src="scroll-progress.js" defer></script>
+  <!-- Type and erase one title at a time beneath the name. -->
+  <script>
+    const roleText = document.querySelector(".role-text");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const roles = ["Data Scientist", "AI/ML Engineer", "Software Engineer", "Full Stack Developer"];
+    let roleIndex = 0;
+    let letterCount = roles[0].length;
+    let erasing = true;
+    let timer;
+
+    function typeRole() {
+      const title = roles[roleIndex];
+      letterCount += erasing ? -1 : 1;
+      roleText.textContent = title.slice(0, letterCount);
+
+      if (erasing && letterCount === 0) {
+        roleIndex = (roleIndex + 1) % roles.length;
+        erasing = false;
+        timer = setTimeout(typeRole, 180);
+      } else if (!erasing && letterCount === title.length) {
+        erasing = true;
+        timer = setTimeout(typeRole, 1800);
+      } else {
+        timer = setTimeout(typeRole, erasing ? 40 : 75);
+      }
+    }
+
+    function applyMotionPreference() {
+      clearTimeout(timer);
+      roleIndex = 0;
+      letterCount = roles[0].length;
+      erasing = true;
+      roleText.textContent = motion.matches ? roles.join(" · ") : roles[0];
+      if (!motion.matches) timer = setTimeout(typeRole, 1800);
+    }
+
+    motion.addEventListener("change", applyMotionPreference);
+    applyMotionPreference();
+  </script>
 </body>
 </html>

@@ -200,49 +200,33 @@ summary:hover {
   text-transform: uppercase;
 }
 
-/* All four titles stay visible. The badges wrap on narrower screens. */
+/* Homepage title line. Keep its height steady while the text changes. */
 .hero-roles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .45rem .55rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero-roles li {
-  padding: .28rem .65rem;
-  border: 1px solid #a8ad90;
-  border-radius: .15rem;
-  background: var(--olive-light);
+  margin: 1rem 0 .45rem;
+  min-height: 1.5em;
   color: var(--olive);
-  font-size: clamp(.85rem, 2vw, 1rem);
+  font-size: clamp(1.05rem, 3vw, 1.55rem);
   font-weight: 700;
 }
 
-/* Reveal the titles in order and lift a badge slightly on hover. */
+.role-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-roles li {
-    animation: reveal-role .45s ease-out backwards;
-    transition: translate .2s ease, background-color .2s ease;
+  .role-text::after {
+    content: "";
+    display: inline-block;
+    height: .9em;
+    margin-left: .16em;
+    border-left: 2px solid currentColor;
+    vertical-align: -.04em;
   }
-  .hero-roles li:nth-child(2) { animation-delay: .09s; }
-  .hero-roles li:nth-child(3) { animation-delay: .18s; }
-  .hero-roles li:nth-child(4) { animation-delay: .27s; }
-
-  @keyframes reveal-role {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-roles li:hover { background-color: #d9dfc6; }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-roles li:hover { translate: 0 -2px; }
 }
 
 .hero-description,
