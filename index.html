@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- 01 · Browser settings, page title, and stylesheet -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,22 +8,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Decorative progress rail. CSS draws it and JavaScript fills it. -->
+  <div class="page-scroll-track" aria-hidden="true"></div>
+  <!-- 02 · Site header and navigation. Links beginning with # jump to a matching section ID. -->
   <header class="site-header">
     <a class="wordmark" href="#home">Komal Badgujar</a>
     <nav aria-label="Main navigation">
       <a href="#projects">Projects</a>
+      <a href="#toolbox">Toolbox</a>
       <a href="#experience">Experience</a>
+      <a href="#academics">Academics</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="https://github.com/komall2021">GitHub</a>
+      <a href="https://github.com/komall2021">GitHub ↗</a>
     </nav>
   </header>
 
   <main>
+    <!-- 03 · Homepage notebook, cutout name, and Projects button -->
     <section class="hero" id="home">
       <div class="hero-content">
+        <img class="hero-bow" src="assets/olive-bow.webp" alt="">
+        <img class="hero-star" src="assets/star.webp" alt="">
         <p class="eyebrow">Rutgers University · M.S. Data Science</p>
-        <h1>Komal Badgujar</h1>
+        <h1 class="cutout-name">
+          <img src="assets/komal.webp" alt="Komal">
+          <img src="assets/badgujar.webp" alt="Badgujar">
+        </h1>
         <p class="hero-role">Data Science &amp; Applied Machine Learning</p>
         <p class="hero-description">
           I build data pipelines and test how well models hold up when the data changes.
@@ -31,83 +43,249 @@
       </div>
     </section>
 
+    <!-- 04 · Projects. Copy an article to add a card. The details element expands without JavaScript. -->
     <section class="projects" id="projects">
-  <h2>Selected projects</h2>
+  <h2>Projects</h2>
 
   <div class="project-grid">
-    <article class="project-card">
+    <article class="project-card translation">
+      <img class="project-clip" src="assets/clip-green.webp" alt="">
       <p class="eyebrow">Natural language processing</p>
       <h3>Code-mixed machine translation</h3>
-      <p>My team fine-tuned SeamlessM4T with LoRA to translate Hinglish and Spanglish into English.</p>
+      <p class="project-brief">Translating Hinglish and Spanglish into English.</p>
       <p class="project-result">24.09 Hinglish BLEU · 70.78 Spanglish BLEU</p>
       <details>
-        <summary>How we evaluated it</summary>
-        <p>We compared multilingual translation models and a character-based baseline on held-out examples from CodeMixBench using BLEU, chrF, and exact match.</p>
+        <summary>Project details</summary>
+        <p>We fine-tuned SeamlessM4T with LoRA and compared multilingual translation models and a character-based baseline on held-out examples from CodeMixBench using BLEU, chrF, and exact match.</p>
+        <p class="tech-tags">SeamlessM4T · LoRA · CodeMixBench</p>
       </details>
+      <a class="source-link" href="https://github.com/komall2021/codemixtranslation">View repository ↗</a>
     </article>
 
-    <article class="project-card">
+    <article class="project-card coverage">
+      <img class="project-clip" src="assets/clip-blue.webp" alt="">
       <p class="eyebrow">Statistical learning</p>
       <h3>Conformal prediction under distribution shift</h3>
-      <p>My team tested how reliably a classifier’s prediction sets covered the true label on images from a held-out hospital.</p>
+      <p class="project-brief">Testing prediction coverage on images from a new hospital.</p>
       <p class="project-result">90.8% pooled coverage · 99.9% cluster-based coverage</p>
       <details>
-        <summary>What changed with calibration</summary>
+        <summary>Project details</summary>
         <p>We used ResNet-18 embeddings from Camelyon17-WILDS to group similar images. Calibrating by cluster increased coverage, with the average prediction set growing from 0.908 to 1.293 labels.</p>
+        <p class="tech-tags">ResNet-18 · Conformal prediction · Camelyon17</p>
+      </details>
+      <a class="source-link" href="https://github.com/komall2021/Fine-Grained-Robust-Conformal-Inference">View repository ↗</a>
+    </article>
+
+    <article class="project-card gold">
+      <img class="project-clip" src="assets/clip-red.webp" alt="">
+      <p class="eyebrow">Quantitative finance</p>
+      <h3>Gold trading strategy backtest</h3>
+      <p class="project-brief">Backtesting an ensemble on gold prices with trading costs.</p>
+      <p class="project-result">≈2.0 ensemble Sharpe · ≈4% backtested return</p>
+      <details>
+        <summary>Project details</summary>
+        <p>The ensemble traded when both classifiers agreed. Buy-and-hold returned about 112% over the same backtest, so the strategy’s risk-adjusted performance and total return tell different stories.</p>
+        <p class="tech-tags">KNN · Random forest · XAUUSD</p>
       </details>
     </article>
 
-    <article class="project-card">
-      <p class="eyebrow">Quantitative finance</p>
-      <h3>Gold trading strategy backtest</h3>
-      <p>My team compared K-nearest neighbors, random forest, and an ensemble on historical gold prices, with simulated trading costs.</p>
-      <p class="project-result">≈2.0 ensemble Sharpe · ≈4% backtested return</p>
+    <article class="project-card tesla">
+      <img class="project-clip" src="assets/clip-green.webp" alt="">
+      <p class="eyebrow">Financial data mining</p>
+      <h3>Market Mood Swings: Stock Volatility &amp; Sentiment Analysis on Tesla</h3>
+      <p class="project-brief">Comparing Tesla stock volatility with public sentiment.</p>
+      <p class="project-result">5 years of price and sentiment data</p>
       <details>
-        <summary>How the strategy traded</summary>
-        <p>The ensemble traded when both classifiers agreed. Buy-and-hold returned about 112% over the same backtest, so the strategy’s risk-adjusted performance and total return tell different stories.</p>
+        <summary>Project details</summary>
+        <p>I gathered stock data from Yahoo Finance, Reddit posts through its API, Twitter data from CSV files, and articles from The New York Times and The Guardian. I engineered technical indicators and used VADER and FinBERT to score sentiment across the text sources.</p>
+        <p class="tech-tags">VADER · FinBERT · Technical indicators</p>
+      </details>
+    </article>
+    <article class="project-card essays">
+      <img class="project-clip" src="assets/clip-blue.webp" alt="">
+      <p class="eyebrow">LLM evaluation</p>
+      <h3>Adversarial Exploitation of LLM-Based Essay Evaluation Systems</h3>
+      <p class="project-brief">Detecting adversarial inputs in synthetic essay prompts.</p>
+      <p class="project-result">0.87 macro F1 on clean data</p>
+      <details>
+        <summary>Project details</summary>
+        <p>I built a dataset of roughly 1,000 synthetic essay prompts. I compared Sentence-BERT and TF-IDF representations with logistic regression, SVM, and random forest classifiers. I also evaluated Mistral-7B through Ollama and observed overconfidence and inconsistent responses under adversarial stress.</p>
+        <p class="tech-tags">Sentence-BERT · TF-IDF · Mistral-7B</p>
+      </details>
+    </article>
+    <article class="project-card pharmanet">
+      <img class="project-clip" src="assets/clip-red.webp" alt="">
+      <p class="eyebrow">Full-stack development</p>
+      <h3>Pharmanet: Prescription Management and Drug Interaction System</h3>
+      <p class="project-brief">Managing prescriptions and flagging potential drug interactions.</p>
+      <p class="project-result">500+ medicines · 1,200+ interaction pairs</p>
+      <details>
+        <summary>Project details</summary>
+        <p>The prototype checked medicine combinations for potential contraindications and suggested lower-cost generic alternatives. It included separate dashboards for doctors, patients, and pharmacists.</p>
+        <p class="tech-tags">Flask · SQLite · HTML/CSS</p>
       </details>
     </article>
   </div>
 </section>
+<!-- 05 · Technical Toolbox. Each list item pairs a label with an optional logo. -->
+<section class="toolbox" id="toolbox">
+  <h2>My Technical Toolbox</h2>
+  <div class="tool-grid">
+    <article class="tool-card">
+      <img class="tool-decoration" src="assets/clip-green.webp" alt="">
+      <h3>Programming</h3>
+      <ul class="tool-chips">
+        <li><img class="logo-python" src="assets/logos/python.svg" width="23" height="23" alt="" loading="lazy"><span>Python</span></li>
+        <li><img class="logo-r" src="assets/logos/r.svg" width="23" height="23" alt="" loading="lazy"><span>R</span></li>
+        <li><span>SQL</span></li>
+      </ul>
+    </article>
+    <article class="tool-card">
+      <img class="tool-decoration tool-decoration-wide" src="assets/star.webp" alt="">
+      <h3>Machine Learning &amp; AI</h3>
+      <ul class="tool-chips">
+        <li><img class="logo-pytorch" src="assets/logos/pytorch.svg" width="23" height="23" alt="" loading="lazy"><span>PyTorch</span></li>
+        <li><img class="logo-scikitlearn" src="assets/logos/scikitlearn.svg" width="23" height="23" alt="" loading="lazy"><span>scikit-learn</span></li>
+        <li><img class="logo-tensorflow" src="assets/logos/tensorflow.svg" width="23" height="23" alt="" loading="lazy"><span>TensorFlow</span></li>
+        <li><span>NLP</span></li>
+        <li><img class="logo-keras" src="assets/logos/keras.svg" width="23" height="23" alt="" loading="lazy"><span>Keras</span></li>
+      </ul>
+    </article>
+    <article class="tool-card">
+      <img class="tool-decoration" src="assets/clip-red.webp" alt="">
+      <h3>Data Analysis</h3>
+      <ul class="tool-chips">
+        <li><img class="logo-pandas" src="assets/logos/pandas.svg" width="23" height="23" alt="" loading="lazy"><span>Pandas</span></li>
+        <li><img class="logo-numpy" src="assets/logos/numpy.svg" width="23" height="23" alt="" loading="lazy"><span>NumPy</span></li>
+        <li><span>Statistical Modelling</span></li>
+        <li><span>EDA</span></li>
+        <li><span>Data Wrangling</span></li>
+      </ul>
+    </article>
+    <article class="tool-card">
+      <img class="tool-decoration" src="assets/clip-blue.webp" alt="">
+      <h3>Data Engineering</h3>
+      <ul class="tool-chips">
+        <li><img class="logo-postgresql" src="assets/logos/postgresql.svg" width="23" height="23" alt="" loading="lazy"><span>PostgreSQL</span></li>
+        <li><img class="logo-mysql" src="assets/logos/mysql.svg" width="23" height="23" alt="" loading="lazy"><span>MySQL</span></li>
+        <li><img class="logo-snowflake" src="assets/logos/snowflake.svg" width="23" height="23" alt="" loading="lazy"><span>Snowflake</span></li>
+        <li><span>ETL</span></li>
+        <li><span>Data Pipelines</span></li>
+      </ul>
+    </article>
+    <article class="tool-card">
+      <img class="tool-decoration tool-decoration-wide" src="assets/olive-bow.webp" alt="">
+      <h3>Data Visualization</h3>
+      <ul class="tool-chips">
+        <li><img class="logo-tableau" src="assets/logos/tableau.svg" width="23" height="23" alt="" loading="lazy"><span>Tableau</span></li>
+        <li><img class="logo-powerbi" src="assets/logos/powerbi.svg" width="23" height="23" alt="" loading="lazy"><span>Power BI</span></li>
+        <li><img class="logo-matplotlib" src="assets/logos/matplotlib.svg" width="23" height="23" alt="" loading="lazy"><span>Matplotlib</span></li>
+        <li><img src="assets/logos/seaborn.png" width="23" height="23" alt="" loading="lazy"><span>Seaborn</span></li>
+      </ul>
+    </article>
+    <article class="tool-card">
+      <img class="tool-decoration" src="assets/clip-green.webp" alt="">
+      <h3>Developer Tools</h3>
+      <ul class="tool-chips">
+        <li><img class="logo-git" src="assets/logos/git.svg" width="23" height="23" alt="" loading="lazy"><span>Git</span></li>
+        <li><img class="logo-github" src="assets/logos/github.svg" width="23" height="23" alt="" loading="lazy"><span>GitHub</span></li>
+        <li><img class="logo-jupyter" src="assets/logos/jupyter.svg" width="23" height="23" alt="" loading="lazy"><span>Jupyter</span></li>
+        <li><img class="logo-googlecloud" src="assets/logos/googlecloud.svg" width="23" height="23" alt="" loading="lazy"><span>Google Cloud Platform</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 06 · Experience timeline. Each article is a separate role. -->
 <section class="experience" id="experience">
   <h2>Experience</h2>
 
-  <article class="experience-entry">
-    <p class="eyebrow">Aspire High Youth Development Inc.</p>
-    <h3>Data Analyst Intern</h3>
-    <p>
-      Created English and Spanish forms and a parent survey for a youth
-      tutoring program. Helped organize tutoring schedules.
-    </p>
-  </article>
+  <div class="experience-stack">
+    <article class="experience-entry">
+      <div class="journal-label"><span class="initials" aria-hidden="true">AH</span><p class="eyebrow">Aspire High Youth Development Inc.</p></div>
+      <p class="date-stamp">Summer 2026</p>
+      <h3>Data Analyst Intern</h3>
+      <p>Created English and Spanish forms and a parent survey for a youth tutoring program. Helped organize tutoring schedules.</p>
+    </article>
 
-  <article class="experience-entry">
-    <p class="eyebrow">HyTech HR Solutions LLP</p>
-    <h3>Software Analyst</h3>
-    <p>
-      Used Python, SQL, and PostgreSQL to work on data pipelines
-      and reporting workflows.
-    </p>
-  </article>
+    <article class="experience-entry">
+      <div class="journal-label"><span class="initials" aria-hidden="true">HH</span><p class="eyebrow">HyTech HR Solutions LLP</p></div>
+      <h3>Software Analyst</h3>
+      <p>Used Python, SQL, and PostgreSQL to work on data pipelines and reporting workflows.</p>
+    </article>
+
+    <article class="experience-entry">
+      <div class="journal-label"><span class="initials" aria-hidden="true">ES</span><p class="eyebrow">EssKay Solutions</p></div>
+      <h3>Software Co-op</h3>
+      <p>Tested and debugged Python modules that processed <mark>25,000+ records per run</mark>. Fixed recurring data inconsistencies to make the pipeline more reliable.</p>
+    </article>
+  </div>
 </section>
+
+<!-- 07 · Academic Journey. Each card holds a degree, date range, and GPA. -->
+<section class="academics" id="academics">
+  <h2>Academic Journey</h2>
+  <div class="academic-grid">
+    <article class="academic-card">
+      <div class="library-label"><span class="school-mark" aria-hidden="true">RU</span><p class="eyebrow">Rutgers University · New Brunswick</p></div>
+      <h3>Master of Science in Data Science</h3>
+      <p class="academic-school">School of Arts and Sciences</p>
+      <div class="academic-meta">
+        <span>Sep 2024 – Dec 2026</span>
+        <span class="gpa">GPA 3.7/4.0</span>
+      </div>
+    </article>
+
+    <article class="academic-card">
+      <div class="library-label"><span class="school-mark" aria-hidden="true">IGNOU</span><p class="eyebrow">IGNOU · India</p></div>
+      <h3>Post Graduate Diploma in Computer Applications</h3>
+      <div class="academic-meta">
+        <span>Jun 2023 – Jul 2024</span>
+        <span class="gpa">GPA 3.6/4.0</span>
+      </div>
+    </article>
+
+    <article class="academic-card">
+      <div class="library-label"><span class="school-mark" aria-hidden="true">MU</span><p class="eyebrow">Mumbai University · India</p></div>
+      <h3>Bachelor of Science in Information Technology</h3>
+      <div class="academic-meta">
+        <span>Mar 2018 – May 2021</span>
+        <span class="gpa">GPA 3.8/4.0</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 08 · About Me. The portrait lives in assets/. -->
 <section class="about" id="about">
   <h2>About me</h2>
-  <p>
-    My background is in data science at Rutgers University–New Brunswick,
-    with experience in Python, SQL, and PostgreSQL. I’m especially interested
-    in how we evaluate models when the data they encounter changes.
-  </p>
-  <p>Outside of data science, I’ve competed in football at the national level five times and served as team captain.</p>
+  <div class="about-spread">
+    <div class="about-note">
+      <figure class="portrait-print">
+        <img src="assets/komal-portrait.webp" alt="Komal smiling by the water" loading="lazy" width="760" height="815">
+      </figure>
+      <p class="note-type">Hi, I’m Komal.</p>
+      <p>My background is in data science at Rutgers University–New Brunswick, with experience in Python, SQL, and PostgreSQL. I’m especially interested in how we evaluate models when the data they encounter changes.</p>
+    </div>
+    <figure class="football-print">
+      <div class="football-field" aria-hidden="true"><span></span></div>
+      <figcaption>
+        <span class="note-type">From the football pitch</span>
+        <p>I competed at the national level five times and served as team captain.</p>
+      </figcaption>
+    </figure>
+  </div>
 </section>
+
+<!-- 09 · Contact links and letter form -->
 <section class="contact" id="contact" aria-labelledby="contact-heading">
-  <p class="eyebrow">Contact</p>
   <h2 id="contact-heading">Let’s connect</h2>
   <p class="contact-intro">
     Reach out about data science, analytics, or applied machine learning opportunities.
   </p>
 
   <div class="contact-grid">
-    <div class="contact-info">
+    <div class="contact-info" aria-label="Contact details">
       <a class="contact-method" href="tel:+17325589848">
         <span class="contact-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -161,8 +339,10 @@
       </a>
     </div>
 
+    <!-- Formspree receives this form. The action URL identifies the destination. -->
     <form class="contact-form" action="https://formspree.io/f/mdegqyaa" method="POST">
-      <h3>Send me a message</h3>
+      <span class="postage-stamp" aria-hidden="true"><img src="assets/star.webp" alt=""></span>
+      <h3>Dear Komal,</h3>
 
       <label for="contact-name">Your name</label>
       <input id="contact-name" name="name" autocomplete="name" required>
@@ -173,10 +353,12 @@
       <label for="contact-message">Your message</label>
       <textarea id="contact-message" name="message" rows="5" required></textarea>
 
-      <button class="button" type="submit">Send message</button>
+      <button class="button" type="submit">Send a letter ↗</button>
     </form>
   </div>
 </section>
   </main>
+  <!-- 10 · Load the scroll indicator script after the page markup is parsed. -->
+  <script src="scroll-progress.js" defer></script>
 </body>
 </html>
